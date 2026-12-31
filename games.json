@@ -1,0 +1,14 @@
+{
+  "games": [
+    {
+      "submission_id": "sample-race",
+      "title": "테스트 보드게임: 주사위 레이스",
+      "status": "published",
+      "play_url": "https://kkh1004.github.io/boardgame-demos/games/sample-race/",
+      "repo_path": "games/sample-race/",
+      "config_url": "games/sample-race/config.json",
+      "updated_at": "2026-12-31T09:22:48+09:00",
+      "message": "사다리와 함정을 지나는 30칸 주사위 레이스 테스트 게임입니다."
+    }
+  ]
+}
