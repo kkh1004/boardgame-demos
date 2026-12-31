@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "title": "테스트 보드게임: 주사위 레이스",
+  "description": "주사위를 굴려 사다리를 타고, 함정을 피해 30번 칸에 가장 먼저 도착하세요.",
+  "players": {
+    "min": 2,
+    "max": 4
+  },
+  "board": {
+    "type": "track",
+    "cells": 30,
+    "columns": 6,
+    "specialCells": [
+      {
+        "cell": 3,
+        "label": "사다리",
+        "effect": {
+          "type": "move_to",
+          "value": 11
+        }
+      },
+      {
+        "cell": 6,
+        "label": "기회 카드",
+        "effect": {
+          "type": "draw",
+          "deck": "chance"
+        }
+      },
+      {
+        "cell": 9,
+        "label": "함정",
+        "effect": {
+          "type": "move_to",
+          "value": 4
+        }
+      },
+      {
+        "cell": 14,
+        "label": "사다리",
+        "effect": {
+          "type": "move_to",
+          "value": 22
+        }
+      },
+      {
+        "cell": 17,
+        "label": "한 번 더",
+        "effect": {
+          "type": "extra_turn"
+        }
+      },
+      {
+        "cell": 19,
+        "label": "휴식",
+        "effect": {
+          "type": "skip",
+          "value": 1
+        }
+      },
+      {
+        "cell": 21,
+        "label": "기회 카드",
+        "effect": {
+          "type": "draw",
+          "deck": "chance"
+        }
+      },
+      {
+        "cell": 25,
+        "label": "함정",
+        "effect": {
+          "type": "move",
+          "value": -7
+        }
+      },
+      {
+        "cell": 28,
+        "label": "함정",
+        "effect": {
+          "type": "move_to",
+          "value": 20
+        }
+      }
+    ]
+  },
+  "pieces": [
+    {
+      "name": "빨강",
+      "color": "#c94d45"
+    },
+    {
+      "name": "파랑",
+      "color": "#376fb5"
+    },
+    {
+      "name": "초록",
+      "color": "#257d60"
+    },
+    {
+      "name": "보라",
+      "color": "#8756ad"
+    }
+  ],
+  "dice": {
+    "count": 1,
+    "sides": 6
+  },
+  "turnRules": {
+    "overshoot": "exact",
+    "extraTurnOnMax": true
+  },
+  "winCondition": {
+    "type": "reach_finish",
+    "cell": 30
+  },
+  "cardDecks": [
+    {
+      "id": "chance",
+      "name": "기회 카드",
+      "mode": "auto",
+      "cards": [
+        {
+          "name": "순풍",
+          "text": "2칸 앞으로 이동합니다.",
+          "effect": {
+            "type": "move",
+            "value": 2
+          }
+        },
+        {
+          "name": "미끄러짐",
+          "text": "1칸 뒤로 이동합니다.",
+          "effect": {
+            "type": "move",
+            "value": -1
+          }
+        },
+        {
+          "name": "행운",
+          "text": "한 번 더 진행합니다.",
+          "effect": {
+            "type": "extra_turn"
+          }
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "rules": [
+    "여러 말이 같은 칸에 머무를 수 있으며, 지나가는 칸의 특수 효과는 적용되지 않습니다.",
+    "특수 효과로 다른 특수 칸에 도착하면 그 칸의 효과도 적용됩니다."
+  ],
+  "ambiguities": [
+    "테스트용으로 새로 만든 규칙입니다. 원본 업체 규칙과 비교할 내용은 없습니다."
+  ]
+}
